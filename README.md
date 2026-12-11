@@ -18,9 +18,10 @@ An end-to-end data pipeline that collects the prices of every fuel station in Fr
 
 ```
 Open data API (data.economie.gouv.fr)
-        │  daily at 09:00 (Windows Task Scheduler)
+        │  daily: GitHub Actions (07:23 UTC) or Windows Task Scheduler
         ▼
 collecte.py : reshape to long format + quality checks ──► data/raw/*.csv
+        │                                             └─► Parquet, branch `donnees`
         │
         ▼
 chargement.py : idempotent batch load (ON CONFLICT) ──► PostgreSQL
@@ -39,6 +40,9 @@ chargement.py : idempotent batch load (ON CONFLICT) ──► PostgreSQL
 - The API only returns *current* prices so the script runs every day to build a price history.
 - The data is reshaped into a long format: one row per station and per fuel (9,800 stations and 31,000 prices per collection).
 - Quality checks run before saving: non-numeric prices, prices outside 0.50–4 € and duplicates are counted, then removed.
+- The collection time is always Paris time (`zoneinfo`), whatever the time zone of the machine (GitHub Actions and Docker run in UTC).
+- Each collection is also saved as a Parquet file with a fixed schema (codes kept as text, timestamps with the Europe/Paris time zone, zstd compression), ready to be read by BigQuery.
+- The API writes price update times as Paris time followed by a wrong `+00:00` offset (checked on the history: read as UTC, some prices would be updated after the collection). The Parquet files store them as Paris time.
 
 **Storage (PostgreSQL)**
 - Two tables, `stations` and `prix`, with a composite primary key `(id_station, carburant, date_collecte)`.
@@ -91,9 +95,14 @@ chargement.py : idempotent batch load (ON CONFLICT) ──► PostgreSQL
 - The whole project runs with three commands, without installing Python or PostgreSQL locally.
 
 **Tests and continuous integration**
-- 6 automated tests with pytest (`tests/`): reshaping, removal of out-of-range prices and duplicates, behaviour when the API returns nothing, API parameter validation.
+- 10 automated tests with pytest (`tests/`): reshaping, removal of out-of-range prices and duplicates, behaviour when the API returns nothing, Paris time zone, Parquet schema and paths, API parameter validation.
 - A second CI job starts a temporary PostgreSQL database, loads a small test dataset and runs `dbt build` (models and data tests).
-- GitHub Actions runs the tests on every push (`.github/workflows/tests.yml`); the badge at the top shows the latest result.
+- GitHub Actions runs the tests on every push and pull request to `main` (`.github/workflows/tests.yml`); the badge at the top shows the latest result.
+
+**Automated daily collection (GitHub Actions)** (`.github/workflows/collecte.yml`)
+- Runs every day at 07:23 UTC (08:23 in Paris in winter, 09:23 in summer), and on demand (`workflow_dispatch`), so the history no longer depends on a computer being switched on.
+- Each collection is committed as a Parquet file to the orphan branch `donnees`, in `donnees/YYYY/MM/`. The code branch stays light, and the data branch is a first step towards a cloud version of the pipeline (BigQuery).
+- The workflow fails visibly if the API returns nothing or no Parquet file is produced. Before writing, it checks the `donnees` branch with `git ls-remote`: if that command fails, the workflow fails; it only creates the branch when `ls-remote` succeeds and confirms that the branch does not exist.
 
 ## Key findings
 
@@ -155,6 +164,27 @@ pip install -r requirements.txt
 7. Run the tests: `python -m pytest -v`
 8. Build the dbt models and run the data tests: `cd dbt_carburants` then `dbt build` (check data freshness with `dbt source freshness`)
 
+### Setting up the automated collection
+
+Follow this order:
+
+1. Push the commits to `main`.
+2. Convert the existing CSV files to Parquet and publish them on the orphan branch `donnees` (PowerShell, from the project folder):
+
+```powershell
+python src/convertir_historique.py                 # data/raw/*.csv -> data/parquet/YYYY/MM/*.parquet
+git ls-remote --exit-code --heads origin donnees   # exit code 2 expected: the branch does not exist yet
+git worktree add --orphan -b donnees ..\fuel-donnees
+New-Item -ItemType Directory -Force ..\fuel-donnees\donnees
+Copy-Item -Recurse data\parquet\* ..\fuel-donnees\donnees\
+git -C ..\fuel-donnees add donnees
+git -C ..\fuel-donnees commit -m "ajout de l'historique des collectes"
+git -C ..\fuel-donnees push -u origin donnees
+git worktree remove ..\fuel-donnees
+```
+
+3. Only then, run the workflow once by hand: **Actions → Collecte quotidienne → Run workflow**. The schedule takes over on the following days.
+
 ## Repository structure
 
 | Path | Content |
@@ -162,11 +192,13 @@ pip install -r requirements.txt
 | `src/collecte.py` | API collection, reshaping, quality checks |
 | `src/chargement.py` | Load into PostgreSQL |
 | `src/pipeline.py` | Runs collection then load |
+| `src/convertir_historique.py` | One-off conversion of the CSV history to Parquet |
 | `src/api.py` | REST API (FastAPI) on current prices |
 | `Dockerfile`, `docker-compose.yml` | Container image and services (database, API, pipeline) |
 | `dbt_carburants/` | dbt project: staging and mart models, data tests |
 | `tests/` | Automated tests (pytest) |
 | `.github/workflows/tests.yml` | Continuous integration (GitHub Actions) |
+| `.github/workflows/collecte.yml` | Daily collection to the `donnees` branch (GitHub Actions) |
 | `sql/` | Schema, current-price view, analysis queries |
 | `notebooks/` | API exploration |
 | `powerbi/carburants.pbip`, `powerbi/carburants.Report/`, `powerbi/carburants.SemanticModel/` | Power BI dashboard as a Power BI Project (report and model as text files) |
@@ -176,7 +208,8 @@ pip install -r requirements.txt
 ## Limitations and next steps
 
 - The history starts on 12 October 2026: two months are enough to see a trend, not seasonal effects. The daily collection keeps building it.
-- The collection runs on a personal computer: a missed day leaves a gap (visible on the data quality page). Moving it to a cloud scheduler would fix this.
+- The daily collection now runs in GitHub Actions, but the PostgreSQL load, dbt and Power BI still run locally from the CSV files. GitHub may delay scheduled runs, and disables them after 60 days without activity on a public repository.
+- In PostgreSQL, price update times are still read as UTC, so they are 1 to 2 hours off; the Parquet files are correct.
 - Stations with no price at all are not stored, so their number is not tracked over time.
 - Next steps: a cloud version of the pipeline (BigQuery, dbt, Looker Studio), orchestration with Airflow, a quality log table filled at each collection (stations received, stations with no price, rejected prices, dbt test results), a comparison by brand, and deploying the API online.
 
