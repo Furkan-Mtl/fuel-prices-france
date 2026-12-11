@@ -1,9 +1,12 @@
 name: Tests
 
-# Lancé automatiquement à chaque push et à chaque pull request
+# Lancé à chaque push et à chaque pull request sur main
+# (pas sur la branche « donnees », qui ne contient que des fichiers Parquet)
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
 
 jobs:
   tests:
