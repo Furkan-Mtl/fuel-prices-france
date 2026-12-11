@@ -1,0 +1,83 @@
+name: Collecte quotidienne
+
+# Collecte des prix chaque jour, archivée en Parquet sur la branche orpheline
+# « donnees » (donnees/AAAA/MM/). La minute 23 évite l'heure pile, où GitHub
+# retarde ou saute le plus souvent les tâches planifiées.
+on:
+  schedule:
+    - cron: "23 7 * * *"   # 7 h 23 UTC = 8 h 23 à Paris en hiver, 9 h 23 en été
+  workflow_dispatch:
+
+# Écriture nécessaire pour pousser sur la branche « donnees »
+permissions:
+  contents: write
+
+# Deux collectes (planifiée + manuelle) ne poussent jamais en même temps
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # Seulement ce dont la collecte a besoin (pas dbt, psycopg, fastapi…)
+      - name: Installer les dépendances de la collecte
+        run: pip install requests pandas pyarrow tzdata
+
+      - name: Collecter les prix
+        run: python src/collecte.py
+
+      - name: Vérifier le fichier Parquet produit
+        run: |
+          fichiers=$(find data/parquet -name '*.parquet' 2>/dev/null)
+          if [ -z "$fichiers" ]; then
+            echo "::error::Aucun fichier Parquet produit : la collecte a échoué."
+            exit 1
+          fi
+          echo "$fichiers"
+
+      - name: Ouvrir la branche donnees
+        run: |
+          set +e
+          git ls-remote --exit-code --heads origin donnees
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            git fetch --depth=1 origin donnees
+            git worktree add -B donnees branche-donnees FETCH_HEAD
+          elif [ "$code" -eq 2 ]; then
+            echo "::warning::La branche donnees n'existe pas sur origin : création d'une branche orpheline."
+            git worktree add --orphan -b donnees branche-donnees
+          else
+            echo "::error::git ls-remote a échoué (code $code) : impossible de vérifier la branche donnees."
+            exit 1
+          fi
+
+      - name: Enregistrer la collecte sur la branche donnees
+        working-directory: branche-donnees
+        run: |
+          mkdir -p donnees
+          cp -r ../data/parquet/. donnees/
+          git add donnees
+          if git diff --cached --quiet; then
+            echo "::error::Aucun nouveau fichier à enregistrer sur la branche donnees."
+            exit 1
+          fi
+          nom=$(basename "$(git diff --cached --name-only | head -n 1)" .parquet)
+          nom=${nom#prix_}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "collecte du ${nom/_/ }"
+          # Nouvelle tentative si la branche a avancé entre-temps
+          git push origin donnees || { git pull --rebase origin donnees && git push origin donnees; }
