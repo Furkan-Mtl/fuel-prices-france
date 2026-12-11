@@ -1,5 +1,7 @@
 requests
 pandas
+pyarrow
+tzdata
 psycopg[binary]
 python-dotenv
 ipykernel

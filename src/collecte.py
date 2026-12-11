@@ -7,16 +7,24 @@ Jeu de données : « Prix des carburants en France - Flux instantané - v2 »
 
 Le script télécharge toutes les stations, transforme les données au format
 « une ligne = une station x un carburant », contrôle leur qualité, puis les
-enregistre dans data/raw/ sous forme de fichier CSV daté.
+enregistre dans data/raw/ sous forme de fichier CSV daté, et dans
+data/parquet/AAAA/MM/ au format Parquet (copie archivée par GitHub Actions
+sur la branche « donnees »).
+
+La date de collecte est toujours l'heure de Paris, quel que soit le fuseau
+de la machine (GitHub Actions et Docker tournent en UTC).
 
 Utilisation (depuis le dossier du projet, avec le .venv activé) :
     python src/collecte.py
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 import requests
 
 URL_EXPORT = (
@@ -32,7 +40,52 @@ COLONNES_STATION = [
     "latitude", "longitude",
 ]
 
-DOSSIER_SORTIE = Path(__file__).resolve().parent.parent / "data" / "raw"
+RACINE = Path(__file__).resolve().parent.parent
+DOSSIER_SORTIE = RACINE / "data" / "raw"
+DOSSIER_PARQUET = RACINE / "data" / "parquet"
+
+FUSEAU_PARIS = ZoneInfo("Europe/Paris")
+
+# Colonnes de code à garder en texte : "01000" ne doit pas devenir 1000
+COLONNES_TEXTE = [
+    "adresse", "cp", "ville", "departement", "code_departement",
+    "region", "code_region", "carburant",
+]
+
+# Schéma figé : tous les fichiers Parquet ont exactement les mêmes types,
+# ce qu'exige BigQuery pour lire un dossier de fichiers comme une seule table.
+SCHEMA_PARQUET = pa.schema([
+    ("id", pa.int64()),
+    ("adresse", pa.string()),
+    ("cp", pa.string()),
+    ("ville", pa.string()),
+    ("departement", pa.string()),
+    ("code_departement", pa.string()),
+    ("region", pa.string()),
+    ("code_region", pa.string()),
+    ("latitude", pa.float64()),
+    ("longitude", pa.float64()),
+    ("carburant", pa.string()),
+    ("prix", pa.float64()),
+    ("date_maj_prix", pa.timestamp("us", tz="Europe/Paris")),
+    ("date_collecte", pa.timestamp("us", tz="Europe/Paris")),
+])
+
+
+def heure_paris(instant: datetime | None = None) -> datetime:
+    """
+    Renvoie l'heure de Paris (sans fuseau attaché, à la seconde près).
+    `instant` doit porter un fuseau ; par défaut, c'est l'instant présent.
+    Le résultat ne dépend pas du fuseau de la machine.
+    """
+    if instant is None:
+        instant = datetime.now(timezone.utc)
+    return instant.astimezone(FUSEAU_PARIS).replace(microsecond=0, tzinfo=None)
+
+
+def nom_fichier(date_collecte: datetime) -> str:
+    """Nom commun aux fichiers CSV et Parquet, sans extension."""
+    return f"prix_{date_collecte:%Y-%m-%d_%Hh%M}"
 
 
 def telecharger_stations() -> list[dict]:
@@ -89,11 +142,57 @@ def controler_qualite(df: pd.DataFrame) -> pd.DataFrame:
     return propre
 
 
+def vers_heure_paris(dates: pd.Series) -> pd.Series:
+    """
+    Convertit des dates en heure de Paris, avec fuseau.
+
+    L'API renvoie l'heure de Paris suivie d'un décalage « +00:00 » erroné
+    (vérifié sur l'historique : lu comme de l'UTC, des prix seraient mis à
+    jour après la collecte). On retire donc le décalage sans convertir,
+    puis on rattache le fuseau Europe/Paris. Lors du passage à l'heure
+    d'hiver, l'heure en double est prise en heure d'hiver.
+    """
+    texte = dates.astype("string").str.replace(r"(Z|[+-]\d{2}:?\d{2})$", "", regex=True)
+    naives = pd.to_datetime(texte, errors="coerce", format="ISO8601")
+    return naives.dt.tz_localize(FUSEAU_PARIS, ambiguous=False, nonexistent="shift_forward")
+
+
+def enregistrer_parquet(df: pd.DataFrame, dossier_racine: Path,
+                        date_collecte: datetime) -> Path:
+    """
+    Enregistre la collecte en Parquet dans dossier_racine/AAAA/MM/
+    avec le schéma SCHEMA_PARQUET, et renvoie le chemin du fichier.
+    `date_collecte` est l'heure de Paris, sans fuseau.
+    """
+    table = df[SCHEMA_PARQUET.names].copy()
+    table["id"] = pd.to_numeric(table["id"]).astype("int64")
+    for colonne in COLONNES_TEXTE:
+        table[colonne] = table[colonne].astype("string")
+    for colonne in ["latitude", "longitude", "prix"]:
+        table[colonne] = pd.to_numeric(table[colonne], errors="coerce").astype("float64")
+    table["date_maj_prix"] = vers_heure_paris(table["date_maj_prix"])
+    table["date_collecte"] = (
+        pd.to_datetime(table["date_collecte"]).dt.tz_localize(FUSEAU_PARIS)
+    )
+
+    dossier = dossier_racine / f"{date_collecte:%Y}" / f"{date_collecte:%m}"
+    dossier.mkdir(parents=True, exist_ok=True)
+    fichier = dossier / f"{nom_fichier(date_collecte)}.parquet"
+    pq.write_table(
+        pa.Table.from_pandas(table, schema=SCHEMA_PARQUET, preserve_index=False),
+        fichier,
+        compression="zstd",
+    )
+    return fichier
+
+
 def main() -> None:
-    date_collecte = datetime.now().replace(microsecond=0)
-    print(f"Collecte du {date_collecte:%d/%m/%Y à %H:%M}")
+    date_collecte = heure_paris()
+    print(f"Collecte du {date_collecte:%d/%m/%Y à %H:%M} (heure de Paris)")
 
     stations = telecharger_stations()
+    if not stations:
+        raise RuntimeError("L'API n'a renvoyé aucune station : collecte annulée.")
     print(f"  Stations téléchargées     : {len(stations)}")
 
     df = mettre_en_forme(stations, date_collecte)
@@ -102,9 +201,12 @@ def main() -> None:
     df = controler_qualite(df)
 
     DOSSIER_SORTIE.mkdir(parents=True, exist_ok=True)
-    fichier = DOSSIER_SORTIE / f"prix_{date_collecte:%Y-%m-%d_%Hh%M}.csv"
+    fichier = DOSSIER_SORTIE / f"{nom_fichier(date_collecte)}.csv"
     df.to_csv(fichier, index=False, encoding="utf-8")
-    print(f"  Fichier enregistré        : {fichier}")
+    print(f"  Fichier CSV enregistré    : {fichier}")
+
+    fichier_parquet = enregistrer_parquet(df, DOSSIER_PARQUET, date_collecte)
+    print(f"  Fichier Parquet enregistré: {fichier_parquet}")
 
 
 if __name__ == "__main__":
