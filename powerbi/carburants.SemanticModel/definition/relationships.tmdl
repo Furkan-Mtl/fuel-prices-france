@@ -1,0 +1,25 @@
+relationship 88d2e544-7ad1-493d-9485-3cd962cabfb3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Prix.date_maj_prix
+	toColumn: LocalDateTable_b50d63b8-2abd-4139-8432-a7cc59838992.Date
+
+relationship 2a9be130-8cac-4ebd-9c62-a3775397724e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Prix.date_collecte
+	toColumn: LocalDateTable_3c4591de-a0ba-4ca2-bb69-5a49d3cb3641.Date
+
+relationship 1a25bd8f-0485-4ee5-9fa7-5fadd7f6ba87
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Stations.derniere_collecte
+	toColumn: LocalDateTable_deca7ab0-034f-4b0f-9239-497cff15b4ce.Date
+
+relationship d1f941f5-1462-41d6-a58c-bfc07f472af2
+	fromColumn: Prix.id_station
+	toColumn: Stations.id_station
+
+	annotation PBI_IsFromSource = FS
+
+relationship f352b2a4-f72e-c6d2-0938-2d68bde9cbee
+	fromColumn: Prix.Date
+	toColumn: Calendrier.Date
+

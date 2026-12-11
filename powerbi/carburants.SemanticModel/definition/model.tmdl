@@ -1,0 +1,26 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Prix","Stations","_Mesures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Prix
+ref table DateTableTemplate_6476937f-e4ba-4499-a3b3-8327da4c03fc
+ref table LocalDateTable_b50d63b8-2abd-4139-8432-a7cc59838992
+ref table LocalDateTable_3c4591de-a0ba-4ca2-bb69-5a49d3cb3641
+ref table Stations
+ref table LocalDateTable_deca7ab0-034f-4b0f-9239-497cff15b4ce
+ref table Calendrier
+ref table _Mesures
+
+ref cultureInfo fr-FR
+

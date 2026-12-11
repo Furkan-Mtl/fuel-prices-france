@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0f11285960488925ba94",
+  "displayName": "Régions",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "209L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "c4b9e4308811dbd70432",
+      "target": "85f8fe4dda2f1d0ec84f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4b9e4308811dbd70432",
+      "target": "84e178a00102f7fcf592",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c4b9e4308811dbd70432",
+      "target": "1a956d8201ec3a3a13f9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "84e178a00102f7fcf592",
+      "target": "c4b9e4308811dbd70432",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1a956d8201ec3a3a13f9",
+      "target": "c4b9e4308811dbd70432",
+      "type": "NoFilter"
+    }
+  ]
+}

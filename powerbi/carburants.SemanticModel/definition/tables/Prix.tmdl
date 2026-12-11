@@ -1,0 +1,118 @@
+table Prix
+	lineageTag: 1184ccac-d793-4e1e-bf0c-5562782d62fc
+
+	column id_station
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3037b830-a133-4d6f-a2cc-caf335ba8df9
+		summarizeBy: none
+		sourceColumn: id_station
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_carburant
+		dataType: string
+		isHidden
+		lineageTag: f08cc7ba-651e-4998-b3ff-e55947af7036
+		summarizeBy: none
+		sourceColumn: code_carburant
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix
+		dataType: double
+		formatString: #,0.000\ "€";-#,0.000\ "€";#,0.000\ "€"
+		lineageTag: 3ddc7927-4f71-47c9-8d45-4891d09282be
+		summarizeBy: none
+		sourceColumn: prix
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	column date_maj_prix
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f32321f0-d4bd-419d-8e12-2a029677c737
+		summarizeBy: none
+		sourceColumn: date_maj_prix
+
+		variation Variation
+			isDefault
+			relationship: 88d2e544-7ad1-493d-9485-3cd962cabfb3
+			defaultHierarchy: LocalDateTable_b50d63b8-2abd-4139-8432-a7cc59838992.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_collecte
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 83807fc4-5787-4855-ac0f-9efdb7d3790f
+		summarizeBy: none
+		sourceColumn: date_collecte
+
+		variation Variation
+			isDefault
+			relationship: 2a9be130-8cac-4ebd-9c62-a3775397724e
+			defaultHierarchy: LocalDateTable_3c4591de-a0ba-4ca2-bb69-5a49d3cb3641.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carburant
+		dataType: string
+		lineageTag: 068a879a-499f-4890-b05b-ae3e61463d3c
+		summarizeBy: none
+		sourceColumn: Carburant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prix à jour'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 056b3825-a602-4418-a9a7-7757f8e476dc
+		summarizeBy: none
+		sourceColumn: Prix à jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 971cc5aa-d73c-4e9a-a54b-5c97fd20af4a
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Prix = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "carburants"),
+				    public_prix = Source{[Schema="public",Item="prix"]}[Data],
+				    #"Colonnes supprimées" = Table.RemoveColumns(public_prix,{"public.stations"}),
+				    #"Colonne conditionnelle ajoutée" = Table.AddColumn(#"Colonnes supprimées", "Carburant", each if [carburant] = "gazole" then "Gazole" else if [carburant] = "e10" then "SP95-E10" else if [carburant] = "sp95" then "SP95" else if [carburant] = "sp98" then "SP98" else if [carburant] = "e85" then "E85" else if [carburant] = "gplc" then "GPLc" else "Autre"),
+				    #"Personnalisée ajoutée" = Table.AddColumn(#"Colonne conditionnelle ajoutée", "Prix à jour", each if [date_maj_prix] = null then false
+				else DateTime.From([date_maj_prix]) >= [date_collecte] - #duration(7, 0, 0, 0)),
+				    #"Type modifié" = Table.TransformColumnTypes(#"Personnalisée ajoutée",{{"Prix à jour", type logical}}),
+				    #"Personnalisée ajoutée1" = Table.AddColumn(#"Type modifié", "Date", each Date.From([date_collecte])),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"Personnalisée ajoutée1",{{"Date", type date}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Type modifié1",{{"carburant", "code_carburant"}}),
+				    #"Type modifié2" = Table.TransformColumnTypes(#"Colonnes renommées",{{"Carburant", type text}})
+				in
+				    #"Type modifié2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

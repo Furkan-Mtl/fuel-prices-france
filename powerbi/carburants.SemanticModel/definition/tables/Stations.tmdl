@@ -1,0 +1,120 @@
+table Stations
+	lineageTag: 73911d06-7026-4fd7-968b-1c52cb07e023
+
+	column id_station
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ec01244-dfe1-46cd-8d2e-518037354a16
+		summarizeBy: none
+		sourceColumn: id_station
+
+		annotation SummarizationSetBy = Automatic
+
+	column adresse
+		dataType: string
+		lineageTag: 038ea684-9049-4638-becf-2237447fc033
+		summarizeBy: none
+		sourceColumn: adresse
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_postal
+		dataType: string
+		lineageTag: 5bd42c3c-500e-498c-949a-90d7bed24bfe
+		summarizeBy: none
+		sourceColumn: code_postal
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: e15e1767-3a85-469e-aff2-8fc5d56029a1
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column departement
+		dataType: string
+		lineageTag: a6dc9d39-b504-4b9c-a117-6468885d8f3a
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_departement
+		dataType: string
+		lineageTag: 24ece54f-f770-43b3-a410-8e1312b770bd
+		summarizeBy: none
+		sourceColumn: code_departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 74972688-78c7-4da9-94d9-c79ed453cd1b
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_region
+		dataType: string
+		lineageTag: 1dab7be0-f41f-41b8-b072-d05e1e91eb9a
+		summarizeBy: none
+		sourceColumn: code_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 49e84076-85af-4f11-b26c-7926750040a3
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: e1ad33e1-8bef-47a2-9467-37611c015486
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column derniere_collecte
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6d378425-a227-49fb-9bc2-ff07787fe4a1
+		summarizeBy: none
+		sourceColumn: derniere_collecte
+
+		variation Variation
+			isDefault
+			relationship: 1a25bd8f-0485-4ee5-9fa7-5fadd7f6ba87
+			defaultHierarchy: LocalDateTable_deca7ab0-034f-4b0f-9239-497cff15b4ce.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stations = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "carburants"),
+				    public_stations = Source{[Schema="public",Item="stations"]}[Data],
+				    #"Colonnes supprimées" = Table.RemoveColumns(public_stations,{"public.prix"}),
+				    #"Colonne divisée" = Table.TransformColumns(#"Colonnes supprimées", {{"latitude", each _ / 100000, type number}}),
+				    #"Colonne divisée1" = Table.TransformColumns(#"Colonne divisée", {{"longitude", each _ / 100000, type number}})
+				in
+				    #"Colonne divisée1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

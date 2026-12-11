@@ -1,0 +1,53 @@
+table Calendrier
+	lineageTag: 3432e397-2dab-4cfb-9f65-5f49df6e0e3d
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: c477a1a1-3870-45b5-8e45-f9ff4e3f9317
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		formatString: 0
+		lineageTag: 16453e91-447c-4fec-b6a1-9344fb8dfa03
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		lineageTag: 98764ff0-7e29-47ff-a4e9-21d11035b19d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jour de la semaine'
+		lineageTag: db4203b2-1e9c-4c5f-9405-3ed41f668fdc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Jour de la semaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendrier = calculated
+		mode: import
+		source = ```
+				
+				   ADDCOLUMNS(
+				       CALENDAR(MIN(Prix[Date]), MAX(Prix[Date])),
+				       "Année", YEAR([Date]),
+				       "Mois", FORMAT([Date], "mmmm yyyy"),
+				       "Jour de la semaine", FORMAT([Date], "dddd")
+				   )
+				```
+
+	annotation PBI_Id = 9e5d9cc8975a41cd9fec77c0471fe9d2
+

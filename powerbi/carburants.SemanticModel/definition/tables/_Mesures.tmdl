@@ -1,0 +1,285 @@
+table _Mesures
+	lineageTag: a7b8388d-aa68-4f63-a197-2373891f8af8
+
+	measure 'Prix moyen' =
+			
+			CALCULATE(
+			    AVERAGE(Prix[prix]),
+			    Prix[Prix à jour] = TRUE()
+			)
+		formatString: #,0.000\ "€";-#,0.000\ "€";#,0.000\ "€"
+		lineageTag: 237dff4a-e3df-4a28-985d-c22983b2a7f2
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	measure 'Prix médian' =
+			
+			CALCULATE(
+			    MEDIAN(Prix[prix]),
+			    Prix[Prix à jour] = TRUE()
+			)
+		formatString: #,0.000\ "€";-#,0.000\ "€";#,0.000\ "€"
+		lineageTag: 82d57ef1-0724-4564-8c78-27fdbee47c29
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	measure 'Nb stations' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(Prix[id_station]),
+			    Prix[Prix à jour] = TRUE()
+			)
+		formatString: 0
+		lineageTag: f665e46b-fbe5-4917-bb0b-252a40fc19fe
+
+	measure 'Part prix périmés' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(Prix), Prix[Prix à jour] = FALSE()),
+			    COUNTROWS(Prix)
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: d0d9ea2e-baca-407f-a3ab-b4d48bfa938d
+
+	measure 'Dernière collecte' =
+			
+			CALCULATE(MAX(Prix[date_collecte]), ALL(Prix))
+		formatString: General Date
+		lineageTag: 46577255-f1f5-4971-ae79-9849d84cea16
+
+	measure 'Prix médian actuel' =
+			
+			VAR derniere = [Dernière collecte]
+			RETURN
+			    CALCULATE([Prix médian], Prix[date_collecte] = derniere)
+		formatString: #,0.000\ "€";-#,0.000\ "€";#,0.000\ "€"
+		lineageTag: 287c36f6-1d3c-464d-90e4-7f8de03d9495
+
+	measure 'Prix moyen actuel' =
+			
+			VAR derniere = [Dernière collecte]
+			RETURN
+			    CALCULATE([Prix moyen], Prix[date_collecte] = derniere)
+		formatString: #,0.000\ "€";-#,0.000\ "€";#,0.000\ "€"
+		lineageTag: f51dc861-1cae-4a07-9428-cf4a8a244045
+
+	measure 'Nb stations actuel' =
+			
+			VAR derniere = [Dernière collecte]
+			RETURN
+			    CALCULATE([Nb stations], Prix[date_collecte] = derniere)
+		lineageTag: fb77fbd3-456b-4e90-b94c-e3f78dfa256e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Couleur prix' =
+			
+			VAR derniere = [Dernière collecte]
+			VAR prixStation = [Prix médian actuel]
+			VAR tous =
+			    CALCULATETABLE(
+			        Prix,
+			        ALLSELECTED(Stations),
+			        Prix[date_collecte] = derniere,
+			        Prix[Prix à jour] = TRUE()
+			    )
+			VAR p20 = PERCENTILEX.INC(tous, Prix[prix], 0.2)
+			VAR p80 = PERCENTILEX.INC(tous, Prix[prix], 0.8)
+			RETURN
+			    IF(
+			        ISBLANK(prixStation), BLANK(),
+			        SWITCH(TRUE(),
+			            prixStation <= p20, "#3BA272",
+			            prixStation > p80, "#D7221F",
+			            "#A6B4C3"
+			        )
+			    )
+		lineageTag: b80725b3-ae9d-410b-b04a-710f76525ff6
+
+	measure 'Écart médiane nationale (cts)' =
+			
+			VAR regional = [Prix médian actuel]
+			VAR national = CALCULATE([Prix médian actuel], ALL(Stations))
+			RETURN IF(ISBLANK(regional), BLANK(), (regional - national) * 100)
+		formatString: 0.0
+		lineageTag: 5269358f-57ee-45df-a398-fbf50c872015
+
+	measure 'Part prix périmés actuel' = ```
+			
+			   VAR derniere = [Dernière collecte]
+			   RETURN CALCULATE([Part prix périmés], Prix[date_collecte] = derniere)
+			```
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: f0ac3c71-faf0-4b3b-ae7f-c9edc0460900
+
+	measure 'Nb prix collectés' = COUNTROWS(Prix)
+		formatString: 0
+		lineageTag: a7f9ee68-d403-4f1e-bdf7-81e22c84e0a3
+
+	measure 'Nb collectes' = DISTINCTCOUNT(Prix[date_collecte])
+		formatString: 0
+		lineageTag: a3f82c9e-a810-45ad-aac6-958423ea86bd
+
+	measure 'Part moyenne prix périmés' =
+			
+			AVERAGEX(
+			    VALUES(Prix[date_collecte]),
+			    [Part prix périmés]
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: ead03fe7-d9ce-44a7-85bc-7136a55090d8
+
+	measure 'Nb stations sans prix' =
+			
+			COUNTROWS(
+			    FILTER(Stations, CALCULATE(ISEMPTY(Prix)))
+			) + 0
+		formatString: 0
+		lineageTag: e9083556-3aa6-4291-87fc-4268954cb63e
+
+	measure 'Couleur part périmés' =
+			
+			VAR part = [Part prix périmés actuel]
+			RETURN
+			    SWITCH(TRUE(),
+			        ISBLANK(part), BLANK(),
+			        part < 0.2, "#3BA272",
+			        part <= 0.3, "#F2A541",
+			        "#D7221F"
+			    )
+		lineageTag: 46d79c17-8d98-434a-87b7-1519f16c9e8d
+
+	measure 'Couleur collectes' =
+			
+			VAR n = [Nb collectes]
+			RETURN
+			    SWITCH(TRUE(),
+			        ISBLANK(n), BLANK(),
+			        n = 1, "#1F4E79",
+			        "#F2A541"
+			    )
+		lineageTag: b0166550-fa22-4901-829c-174b06bc1496
+
+	measure 'Prix médian gazole' =
+			
+			CALCULATE([Prix médian actuel], Prix[Carburant] = "Gazole")
+		formatString: #,0.000\ "€";-#,0.000\ "€";#,0.000\ "€"
+		lineageTag: 09f16782-27e9-4e90-bccb-e6c85af08df3
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	measure 'Prix médian SP95-E10' =
+			
+			CALCULATE([Prix médian actuel], Prix[Carburant] = "SP95-E10")
+		formatString: #,0.000\ "€";-#,0.000\ "€";#,0.000\ "€"
+		lineageTag: 340cf540-7c4a-447d-8293-d473e771b8f0
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	measure 'Nb stations à jour' =
+			
+			CALCULATE([Nb stations actuel], REMOVEFILTERS(Prix[Carburant]))
+		formatString: #,0
+		lineageTag: e6beaa38-8846-4957-9910-e90e77cc58ec
+
+	measure 'Région la moins chère' =
+			
+			VAR regions =
+			    FILTER(
+			        ADDCOLUMNS(
+			            FILTER(ALL(Stations[region]), LEN(Stations[region]) > 0),
+			            "@prix", [Prix médian actuel]
+			        ),
+			        NOT ISBLANK([@prix])
+			    )
+			VAR mini = MINX(regions, [@prix])
+			RETURN
+			    IF(
+			        HASONEVALUE(Prix[Carburant]),
+			        CONCATENATEX(FILTER(regions, [@prix] = mini), Stations[region], ", ", Stations[region], ASC)
+			    )
+		lineageTag: ac9b200d-ab02-41f7-bd97-9d577205e84a
+
+	measure 'Région la plus chère' =
+			
+			VAR regions =
+			    FILTER(
+			        ADDCOLUMNS(
+			            FILTER(ALL(Stations[region]), LEN(Stations[region]) > 0),
+			            "@prix", [Prix médian actuel]
+			        ),
+			        NOT ISBLANK([@prix])
+			    )
+			VAR maxi = MAXX(regions, [@prix])
+			RETURN
+			    IF(
+			        HASONEVALUE(Prix[Carburant]),
+			        CONCATENATEX(FILTER(regions, [@prix] = maxi), Stations[region], ", ", Stations[region], ASC)
+			    )
+		lineageTag: e3dd2e0d-879b-4803-8cd0-5518aa938547
+
+	measure 'Écart régions extrêmes (cts)' =
+			
+			VAR regions =
+			    FILTER(
+			        ADDCOLUMNS(
+			            FILTER(ALL(Stations[region]), LEN(Stations[region]) > 0),
+			            "@prix", [Prix médian actuel]
+			        ),
+			        NOT ISBLANK([@prix])
+			    )
+			RETURN
+			    IF(
+			        HASONEVALUE(Prix[Carburant]),
+			        (MAXX(regions, [@prix]) - MINX(regions, [@prix])) * 100
+			    )
+		formatString: 0.0\ "cts"
+		lineageTag: b47d8a25-25d0-4265-83fd-9a4b0e3e4c1a
+
+	measure 'Prix médian national' =
+			
+			IF(
+			    HASONEVALUE(Prix[Carburant]),
+			    CALCULATE([Prix médian actuel], ALL(Stations))
+			)
+		formatString: #,0.000\ "€";-#,0.000\ "€";#,0.000\ "€"
+		lineageTag: 64823ca8-eb77-481b-98ad-a39ab33b4b17
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	measure 'Couleur écart région' =
+			
+			VAR ecart = [Écart médiane nationale (cts)]
+			RETURN
+			    SWITCH(TRUE(),
+			        ISBLANK(ecart), BLANK(),
+			        ecart < 0, "#3BA272",
+			        ecart > 0, "#D7221F",
+			        "#1F4E79"
+			    )
+		lineageTag: 54009ca1-8830-40ad-8477-574f5cca7530
+
+	measure 'Date prix actuel' =
+			
+			VAR derniere = [Dernière collecte]
+			RETURN
+			    CALCULATE(
+			        MAX(Prix[date_maj_prix]),
+			        Prix[date_collecte] = derniere,
+			        Prix[Prix à jour] = TRUE()
+			    )
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: e486ebfc-80a2-46e2-8149-f747c351f086
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t]),
+				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"Colonne 1", type text}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"Colonne 1"})
+				in
+				    #"Colonnes supprimées"
+
+	annotation PBI_ResultType = Table
+

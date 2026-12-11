@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "carburants"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d6e36c2e-0625-4f3e-b7c5-7f6dd2bd5b7f"
+  }
+}

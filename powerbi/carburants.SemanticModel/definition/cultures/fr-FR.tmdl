@@ -1,0 +1,4533 @@
+cultureInfo fr-FR
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "prix": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix": {
+			            "State": "Generated",
+			            "Weight": 0.87
+			          }
+			        }
+			      ]
+			    },
+			    "prix.id_station": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "ConceptualProperty": "id_station"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id station": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_station": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "id location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "id situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "id status": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "id position": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "id place": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "id post": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "prix.code_carburant": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "ConceptualProperty": "code_carburant"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "code carburant": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "code_carburant": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "id carburant": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "key carburant": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "prix.prix": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "ConceptualProperty": "prix"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_maj_prix": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "ConceptualProperty": "date_maj_prix"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date maj prix": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date_maj_prix": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "moment maj prix": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "period maj prix": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "prix.date_maj_prix.hiérarchie_de_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_maj_prix",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hiérarchie de date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hiérarchie de moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hiérarchie de period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_maj_prix.année": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_maj_prix",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Année"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "année": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date maj prix année": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment maj prix année": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "period maj prix année": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_maj_prix.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_maj_prix",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date maj prix trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment maj prix trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "period maj prix trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_maj_prix.mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_maj_prix",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date maj prix mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment maj prix mois": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "period maj prix mois": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_maj_prix.jour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_maj_prix",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Jour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "jour": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date maj prix jour": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment maj prix jour": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "period maj prix jour": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_collecte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "ConceptualProperty": "date_collecte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date collecte": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date_collecte": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "moment collecte": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period collecte": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "prix.date_collecte.hiérarchie_de_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hiérarchie de date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hiérarchie de moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hiérarchie de period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_collecte.année": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Année"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "année": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date collecte année": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment collecte année": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "period collecte année": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_collecte.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date collecte trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment collecte trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "period collecte trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_collecte.mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date collecte mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment collecte mois": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "period collecte mois": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date_collecte.jour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "VariationSource": "date_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Jour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "jour": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date collecte jour": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment collecte jour": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "period collecte jour": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "prix.carburant": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "ConceptualProperty": "Carburant"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "carburant": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "prix.prix_à_jour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "ConceptualProperty": "Prix à jour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix à jour": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "prix.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Prix",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "date": {
+			            "Type": "Noun",
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "station": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "station": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "status": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "position": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "place": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "post": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "posting": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "level": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "standing": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "station.id_station": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "id_station"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id station": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_station": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential station": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "id location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "id situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "id status": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "id position": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "id place": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "id post": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "station.adresse": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "adresse"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "adresse": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "station.code_postal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "code_postal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "code postal": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "code_postal": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "id postal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "key postal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "station.ville": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "ville"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ville": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "station.departement": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "departement"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "departement": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "station.code_departement": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "code_departement"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "code departement": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "code_departement": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "id departement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "key departement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "station.region": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "region"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "region": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
+			          "province": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "area": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "district": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "section": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "zone": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "continent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "Région": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "station.code_region": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "code_region"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "code region": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "code_region": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "code location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.833
+			          }
+			        },
+			        {
+			          "code province": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "code area": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "code district": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "code section": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "code zone": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "code continent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "id region": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "key region": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "station.latitude": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "latitude"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "latitude": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "leeway": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "freedom": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "autonomy": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "liberty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "opportunity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "room": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "scope": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "space": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "rope": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "station.longitude": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "longitude"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "longitude": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "station.derniere_collecte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "ConceptualProperty": "derniere_collecte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "derniere collecte": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "derniere_collecte": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "station.derniere_collecte.hiérarchie_de_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "VariationSource": "derniere_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hiérarchie de date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hiérarchie de moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hiérarchie de period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "station.derniere_collecte.année": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "VariationSource": "derniere_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Année"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "année": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "derniere collecte année": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "station.derniere_collecte.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "VariationSource": "derniere_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "derniere collecte trimestre": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "station.derniere_collecte.mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "VariationSource": "derniere_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "derniere collecte mois": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "station.derniere_collecte.jour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stations",
+			          "VariationSource": "derniere_collecte",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hiérarchie de dates",
+			          "HierarchyLevel": "Jour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "jour": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "derniere collecte jour": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "calendrier": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendrier.année": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "Année"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "année": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "Mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mois": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "calendrier.jour_de_la_semaine": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendrier",
+			          "ConceptualProperty": "Jour de la semaine"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "jour de la semaine": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_mesure": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_moyen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix moyen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix moyen": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_médian": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix médian"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix médian": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_stations": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb stations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb stations": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "stations": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "nb location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "nb situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "nb status": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "situation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "status": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "nb position": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "nb place": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "nb post": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "nb posting": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.part_prix_périmés": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Part prix périmés"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "part prix périmés": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.dernière_collecte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Dernière collecte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dernière collecte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "entity__mesure.prix_médian_actuel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix médian actuel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix médian actuel": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Prix": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_moyen_actuel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix moyen actuel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix moyen actuel": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_stations_actuel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb stations actuel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb stations actuel": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.couleur_prix": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Couleur prix"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "couleur prix": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.écart_médiane_nationale_cts": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Écart médiane nationale (cts)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "écart médiane nationale (cts)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "écart médiane nationale": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.part_prix_périmés_actuel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Part prix périmés actuel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "part prix périmés actuel": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_prix_collectés": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb prix collectés"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb prix collectés": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_collectes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb collectes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb collectes": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "station_derniere_collecte_hiérarchie_de_date_has_station_derniere_collecte_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station.derniere_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.hiérarchie_de_date"
+			          }
+			        },
+			        "station.derniere_collecte.mois": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_moises"
+			        }
+			      ]
+			    },
+			    "station_derniere_collecte_hiérarchie_de_date_has_station_derniere_collecte_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station.derniere_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.hiérarchie_de_date"
+			          }
+			        },
+			        "station.derniere_collecte.trimestre": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_trimestres"
+			        }
+			      ]
+			    },
+			    "station_derniere_collecte_hiérarchie_de_date_has_station_derniere_collecte_année": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station.derniere_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.hiérarchie_de_date"
+			          }
+			        },
+			        "station.derniere_collecte.année": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.année"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_années"
+			        }
+			      ]
+			    },
+			    "station_derniere_collecte_has_hiérarchie_de_date": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station.derniere_collecte": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte"
+			          }
+			        },
+			        "station.derniere_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.hiérarchie_de_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.hiérarchie_de_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "derniere_collectes_have_hiérarchie_de_dates"
+			        }
+			      ]
+			    },
+			    "prix_date_collecte_mois_has_prix_date_collecte_jour": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_collecte.mois": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.mois"
+			          }
+			        },
+			        "prix.date_collecte.jour": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.jour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.mois"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.jour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_have_jour"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.jour"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jour_have_moises"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.jour"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "prix.date_collecte.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jour_are_in_moises1"
+			        }
+			      ]
+			    },
+			    "prix_date_collecte_trimestre_has_prix_date_collecte_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_collecte.trimestre": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.trimestre"
+			          }
+			        },
+			        "prix.date_collecte.mois": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.trimestre"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_moises"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.mois"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_have_trimestres"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.mois"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "prix.date_collecte.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_are_in_trimestres1"
+			        }
+			      ]
+			    },
+			    "prix_date_collecte_année_has_prix_date_collecte_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_collecte.année": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.année"
+			          }
+			        },
+			        "prix.date_collecte.trimestre": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.année"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "années_have_trimestres"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.trimestre"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_années"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "prix.date_collecte.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_années1"
+			        }
+			      ]
+			    },
+			    "prix_date_collecte_hiérarchie_de_date_has_prix_date_collecte_jour": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.hiérarchie_de_date"
+			          }
+			        },
+			        "prix.date_collecte.jour": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.jour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.jour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_jour"
+			        }
+			      ]
+			    },
+			    "prix_date_collecte_hiérarchie_de_date_has_prix_date_collecte_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.hiérarchie_de_date"
+			          }
+			        },
+			        "prix.date_collecte.mois": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_moises1"
+			        }
+			      ]
+			    },
+			    "prix_date_collecte_hiérarchie_de_date_has_prix_date_collecte_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.hiérarchie_de_date"
+			          }
+			        },
+			        "prix.date_collecte.trimestre": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_trimestres1"
+			        }
+			      ]
+			    },
+			    "prix_date_collecte_hiérarchie_de_date_has_prix_date_collecte_année": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.hiérarchie_de_date"
+			          }
+			        },
+			        "prix.date_collecte.année": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.année"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_années1"
+			        }
+			      ]
+			    },
+			    "prix_date_collecte_has_hiérarchie_de_date": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_collecte": {
+			          "Target": {
+			            "Entity": "prix.date_collecte"
+			          }
+			        },
+			        "prix.date_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_collecte.hiérarchie_de_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_collecte"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte.hiérarchie_de_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_collectes_have_hiérarchie_de_dates"
+			        }
+			      ]
+			    },
+			    "prix_date_maj_prix_mois_has_prix_date_maj_prix_jour": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_maj_prix.mois": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.mois"
+			          }
+			        },
+			        "prix.date_maj_prix.jour": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.jour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.mois"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.jour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_have_jour1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.jour"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jour_have_moises1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.jour"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "prix.date_maj_prix.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jour_are_in_moises"
+			        }
+			      ]
+			    },
+			    "prix_date_maj_prix_trimestre_has_prix_date_maj_prix_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_maj_prix.trimestre": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.trimestre"
+			          }
+			        },
+			        "prix.date_maj_prix.mois": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.trimestre"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_moises1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.mois"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_have_trimestres1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.mois"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "prix.date_maj_prix.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_are_in_trimestres"
+			        }
+			      ]
+			    },
+			    "prix_date_maj_prix_année_has_prix_date_maj_prix_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_maj_prix.année": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.année"
+			          }
+			        },
+			        "prix.date_maj_prix.trimestre": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.année"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "années_have_trimestres1"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.trimestre"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_années1"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "prix.date_maj_prix.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_années"
+			        }
+			      ]
+			    },
+			    "prix_date_maj_prix_hiérarchie_de_date_has_prix_date_maj_prix_jour": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_maj_prix.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.hiérarchie_de_date"
+			          }
+			        },
+			        "prix.date_maj_prix.jour": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.jour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.jour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_jour1"
+			        }
+			      ]
+			    },
+			    "prix_date_maj_prix_hiérarchie_de_date_has_prix_date_maj_prix_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_maj_prix.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.hiérarchie_de_date"
+			          }
+			        },
+			        "prix.date_maj_prix.mois": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_moises2"
+			        }
+			      ]
+			    },
+			    "prix_date_maj_prix_hiérarchie_de_date_has_prix_date_maj_prix_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_maj_prix.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.hiérarchie_de_date"
+			          }
+			        },
+			        "prix.date_maj_prix.trimestre": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_trimestres2"
+			        }
+			      ]
+			    },
+			    "prix_date_maj_prix_hiérarchie_de_date_has_prix_date_maj_prix_année": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_maj_prix.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.hiérarchie_de_date"
+			          }
+			        },
+			        "prix.date_maj_prix.année": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.année"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_années2"
+			        }
+			      ]
+			    },
+			    "prix_date_maj_prix_has_hiérarchie_de_date": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix.date_maj_prix": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix"
+			          }
+			        },
+			        "prix.date_maj_prix.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix.hiérarchie_de_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix.date_maj_prix"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix.hiérarchie_de_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_maj_prix_have_hiérarchie_de_dates"
+			        }
+			      ]
+			    },
+			    "prix_has_calendrier": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "calendrier"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_calendriers"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "prix"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_prix"
+			        }
+			      ]
+			    },
+			    "prix_has_station": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "station"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_stations"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "prix"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_prix"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_nb_collectes": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.nb_collectes": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_collectes"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_collectes"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_nb_collectes"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_nb_prix_collectés": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.nb_prix_collectés": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_prix_collectés"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_prix_collectés"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_nb_prix_collectés"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_part_prix_périmés_actuel": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.part_prix_périmés_actuel": {
+			          "Target": {
+			            "Entity": "entity__mesure.part_prix_périmés_actuel"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.part_prix_périmés_actuel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_part_prix_périmés_actuel"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_écart_médiane_nationale_cts": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.écart_médiane_nationale_cts": {
+			          "Target": {
+			            "Entity": "entity__mesure.écart_médiane_nationale_cts"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.écart_médiane_nationale_cts"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_écart_médiane_nationale_cts"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_couleur_prix": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.couleur_prix": {
+			          "Target": {
+			            "Entity": "entity__mesure.couleur_prix"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.couleur_prix"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_couleur_prix"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_nb_stations_actuel": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.nb_stations_actuel": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_stations_actuel"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_stations_actuel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_nb_stations_actuel"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_prix_moyen_actuel": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.prix_moyen_actuel": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_moyen_actuel"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_moyen_actuel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_prix_moyen_actuel"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_prix_médian_actuel": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.prix_médian_actuel": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_médian_actuel"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_médian_actuel"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_prix_médian_actuel"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_dernière_collecte": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.dernière_collecte": {
+			          "Target": {
+			            "Entity": "entity__mesure.dernière_collecte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.dernière_collecte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_dernière_collecte"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_part_prix_périmés": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.part_prix_périmés": {
+			          "Target": {
+			            "Entity": "entity__mesure.part_prix_périmés"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.part_prix_périmés"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_part_prix_périmés"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_nb_stations": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.nb_stations": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_stations"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_stations"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_nb_stations"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_prix_médian": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.prix_médian": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_médian"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_médian"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_prix_médian"
+			        }
+			      ]
+			    },
+			    "prix_has_entity__mesure_prix_moyen": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "entity__mesure.prix_moyen": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_moyen"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_moyen"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_prix_moyen"
+			        }
+			      ]
+			    },
+			    "calendrier_has_jour_de_la_semaine": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.jour_de_la_semaine": {
+			          "Target": {
+			            "Entity": "calendrier.jour_de_la_semaine"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.jour_de_la_semaine"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_jour_de_la_semaines"
+			        }
+			      ]
+			    },
+			    "calendrier_has_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.mois": {
+			          "Target": {
+			            "Entity": "calendrier.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_moises"
+			        }
+			      ]
+			    },
+			    "calendrier_has_année": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.année": {
+			          "Target": {
+			            "Entity": "calendrier.année"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_années"
+			        }
+			      ]
+			    },
+			    "calendrier_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendrier"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendrier": {
+			          "Target": {
+			            "Entity": "calendrier"
+			          }
+			        },
+			        "calendrier.date": {
+			          "Target": {
+			            "Entity": "calendrier.date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendrier"
+			            },
+			            "Object": {
+			              "Role": "calendrier.date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendriers_have_dates"
+			        }
+			      ]
+			    },
+			    "station_has_derniere_collecte": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.derniere_collecte": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_derniere_collectes"
+			        }
+			      ]
+			    },
+			    "station_has_longitude": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.longitude": {
+			          "Target": {
+			            "Entity": "station.longitude"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.longitude"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_longitudes"
+			        }
+			      ]
+			    },
+			    "station_has_latitude": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.latitude": {
+			          "Target": {
+			            "Entity": "station.latitude"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.latitude"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_latitudes"
+			        }
+			      ]
+			    },
+			    "station_has_code_region": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.code_region": {
+			          "Target": {
+			            "Entity": "station.code_region"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.code_region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_code_regions"
+			        }
+			      ]
+			    },
+			    "station_has_region": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.region": {
+			          "Target": {
+			            "Entity": "station.region"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_regions"
+			        }
+			      ]
+			    },
+			    "station_has_code_departement": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.code_departement": {
+			          "Target": {
+			            "Entity": "station.code_departement"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.code_departement"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_code_departements"
+			        }
+			      ]
+			    },
+			    "station_has_departement": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.departement": {
+			          "Target": {
+			            "Entity": "station.departement"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.departement"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_departements"
+			        }
+			      ]
+			    },
+			    "station_has_ville": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.ville": {
+			          "Target": {
+			            "Entity": "station.ville"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.ville"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_ville"
+			        }
+			      ]
+			    },
+			    "station_has_code_postal": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.code_postal": {
+			          "Target": {
+			            "Entity": "station.code_postal"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.code_postal"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_code_postal"
+			        }
+			      ]
+			    },
+			    "station_has_adresse": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.adresse": {
+			          "Target": {
+			            "Entity": "station.adresse"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.adresse"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_adresses"
+			        }
+			      ]
+			    },
+			    "station_has_id_station": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.id_station": {
+			          "Target": {
+			            "Entity": "station.id_station"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Object": {
+			              "Role": "station.id_station"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_have_id_stations"
+			        }
+			      ]
+			    },
+			    "prix_has_prix_à_jour": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "prix.prix_à_jour": {
+			          "Target": {
+			            "Entity": "prix.prix_à_jour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "prix.prix_à_jour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_prix_à_jour"
+			        }
+			      ]
+			    },
+			    "prix_has_carburant": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "prix.carburant": {
+			          "Target": {
+			            "Entity": "prix.carburant"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "prix.carburant"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_carburant"
+			        }
+			      ]
+			    },
+			    "prix_has_date_collecte": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "prix.date_collecte": {
+			          "Target": {
+			            "Entity": "prix.date_collecte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "prix.date_collecte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_date_collectes"
+			        }
+			      ]
+			    },
+			    "prix_has_date_maj_prix": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "prix.date_maj_prix": {
+			          "Target": {
+			            "Entity": "prix.date_maj_prix"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "prix.date_maj_prix"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_date_maj_prix"
+			        }
+			      ]
+			    },
+			    "prix_has_prix": {
+			      "Binding": {
+			        "ConceptualEntity": "Prix"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "prix": {
+			          "Target": {
+			            "Entity": "prix"
+			          }
+			        },
+			        "prix.prix": {
+			          "Target": {
+			            "Entity": "prix.prix"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Object": {
+			              "Role": "prix.prix"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_have_prix"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "prix"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "prix.prix"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "prix_indicates_how_expensive_prix_are"
+			        }
+			      ]
+			    },
+			    "station_in_code_region": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.code_region": {
+			          "Target": {
+			            "Entity": "station.code_region"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "station.code_region"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "station.code_region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_are_in_code_regions"
+			        }
+			      ]
+			    },
+			    "station_in_region": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station": {
+			          "Target": {
+			            "Entity": "station"
+			          }
+			        },
+			        "station.region": {
+			          "Target": {
+			            "Entity": "station.region"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "station.region"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "station"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "station.region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "stations_are_in_regions"
+			        }
+			      ]
+			    },
+			    "station_derniere_collecte_hiérarchie_de_date_has_station_derniere_collecte_jour": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station.derniere_collecte.hiérarchie_de_date": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.hiérarchie_de_date"
+			          }
+			        },
+			        "station.derniere_collecte.jour": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.jour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.hiérarchie_de_date"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.jour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hiérarchie_de_dates_have_jour2"
+			        }
+			      ]
+			    },
+			    "station_derniere_collecte_année_has_station_derniere_collecte_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station.derniere_collecte.année": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.année"
+			          }
+			        },
+			        "station.derniere_collecte.trimestre": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.année"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "années_have_trimestres2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.trimestre"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_années2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "station.derniere_collecte.année"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_années2"
+			        }
+			      ]
+			    },
+			    "station_derniere_collecte_trimestre_has_station_derniere_collecte_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station.derniere_collecte.trimestre": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.trimestre"
+			          }
+			        },
+			        "station.derniere_collecte.mois": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.trimestre"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_moises2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.mois"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_have_trimestres2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.mois"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "station.derniere_collecte.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_are_in_trimestres2"
+			        }
+			      ]
+			    },
+			    "station_derniere_collecte_mois_has_station_derniere_collecte_jour": {
+			      "Binding": {
+			        "ConceptualEntity": "Stations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "station.derniere_collecte.mois": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.mois"
+			          }
+			        },
+			        "station.derniere_collecte.jour": {
+			          "Target": {
+			            "Entity": "station.derniere_collecte.jour"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.mois"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.jour"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "moises_have_jour2"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.jour"
+			            },
+			            "Object": {
+			              "Role": "station.derniere_collecte.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jour_have_moises2"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "station.derniere_collecte.jour"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "station.derniere_collecte.mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "jour_are_in_moises2"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

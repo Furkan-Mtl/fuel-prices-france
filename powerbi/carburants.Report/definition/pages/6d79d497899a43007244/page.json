@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6d79d497899a43007244",
+  "displayName": "Vue d’ensemble",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "1d602ab812901e2aa68a",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "204L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "ec8fb49ebd824df80238",
+      "target": "b2d4f6a8c0e1a3c5e7b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c3feb57e418a8e4607d6",
+      "target": "b2d4f6a8c0e1a3c5e7a1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c3feb57e418a8e4607d6",
+      "target": "b2d4f6a8c0e1a3c5e7a2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c3feb57e418a8e4607d6",
+      "target": "b2d4f6a8c0e1a3c5e7a3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c3feb57e418a8e4607d6",
+      "target": "b2d4f6a8c0e1a3c5e7a4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c3feb57e418a8e4607d6",
+      "target": "b2d4f6a8c0e1a3c5e7b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c3feb57e418a8e4607d6",
+      "target": "28afaf13df10170fe195",
+      "type": "NoFilter"
+    },
+    {
+      "source": "28afaf13df10170fe195",
+      "target": "b2d4f6a8c0e1a3c5e7a1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "28afaf13df10170fe195",
+      "target": "b2d4f6a8c0e1a3c5e7a2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "28afaf13df10170fe195",
+      "target": "b2d4f6a8c0e1a3c5e7a3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "28afaf13df10170fe195",
+      "target": "b2d4f6a8c0e1a3c5e7a4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "28afaf13df10170fe195",
+      "target": "b2d4f6a8c0e1a3c5e7b0",
+      "type": "NoFilter"
+    }
+  ]
+}

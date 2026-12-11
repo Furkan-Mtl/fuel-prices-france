@@ -11,3 +11,7 @@ dbt_carburants/logs/
 dbt_carburants/dbt_packages/
 dbt_carburants/.user.yml
 logs/
+
+# Power BI (PBIP) : fichiers locaux propres à chaque machine
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json
