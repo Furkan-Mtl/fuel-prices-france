@@ -7,7 +7,10 @@ le même schéma et le même nommage que la collecte quotidienne
 peut être relancé : il réécrit simplement les mêmes fichiers.
 
 Hypothèse : les CSV ont été collectés sur un PC à l'heure de Paris, donc
-leur date_collecte est déjà l'heure de Paris.
+leur date_collecte est déjà l'heure de Paris. Exception : les fichiers de
+FICHIERS_EN_UTC viennent de Docker (en UTC) ; leur date de collecte est
+convertie en heure de Paris, ce qui change aussi le nom du fichier Parquet.
+Les CSV eux-mêmes ne sont pas modifiés.
 
 Mise en route, dans cet ordre :
   1. pousser les commits sur main ;
@@ -31,9 +34,15 @@ Utilisation :
     python src/convertir_historique.py
 """
 
+from zoneinfo import ZoneInfo
+
 import pandas as pd
 
 import collecte
+
+# Collectes lancées dans Docker : date_collecte en UTC dans le CSV
+# (repérées parce que des prix y étaient mis à jour après la collecte)
+FICHIERS_EN_UTC = {"prix_2026-11-08_20h29.csv", "prix_2026-11-17_18h44.csv"}
 
 
 def main() -> None:
@@ -49,8 +58,17 @@ def main() -> None:
             raise ValueError(f"{fichier.name} : plusieurs dates de collecte ({len(dates)})")
         date_collecte = pd.Timestamp(dates[0]).to_pydatetime()
 
+        if fichier.name in FICHIERS_EN_UTC:
+            date_collecte = collecte.heure_paris(date_collecte.replace(tzinfo=ZoneInfo("UTC")))
+            df["date_collecte"] = date_collecte
+            # Supprime le fichier produit avant la correction (ancien nom, en UTC)
+            ancien = (collecte.DOSSIER_PARQUET / fichier.stem[5:9] / fichier.stem[10:12]
+                      / f"{fichier.stem}.parquet")
+            ancien.unlink(missing_ok=True)
+            print(f"  Heure UTC corrigée : {fichier.name} -> {collecte.nom_fichier(date_collecte)}")
+
         sortie = collecte.enregistrer_parquet(df, collecte.DOSSIER_PARQUET, date_collecte)
-        if sortie.stem != fichier.stem:
+        if sortie.stem != fichier.stem and fichier.name not in FICHIERS_EN_UTC:
             print(f"  Attention : {fichier.name} -> {sortie.name} (date du fichier différente)")
         total += len(df)
         print(f"  {fichier.name} -> {sortie.relative_to(collecte.RACINE)} ({len(df)} lignes)")
