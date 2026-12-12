@@ -21,7 +21,7 @@ Open data API (data.economie.gouv.fr)
         │  daily: GitHub Actions (07:23 UTC) or Windows Task Scheduler
         ▼
 collecte.py : reshape to long format + quality checks ──► data/raw/*.csv
-        │                                             └─► Parquet, branch `donnees`
+        │                                             └─► Parquet, branch `donnees` ──► BigQuery `prix_brut`
         │
         ▼
 chargement.py : idempotent batch load (ON CONFLICT) ──► PostgreSQL
@@ -95,14 +95,21 @@ chargement.py : idempotent batch load (ON CONFLICT) ──► PostgreSQL
 - The whole project runs with three commands, without installing Python or PostgreSQL locally.
 
 **Tests and continuous integration**
-- 10 automated tests with pytest (`tests/`): reshaping, removal of out-of-range prices and duplicates, behaviour when the API returns nothing, Paris time zone, Parquet schema and paths, API parameter validation.
+- 19 automated tests with pytest (`tests/`): reshaping, removal of out-of-range prices and duplicates, behaviour when the API returns nothing, Paris time zone, Parquet schema and paths, listing, counting, grouping and merging Parquet files for BigQuery, API parameter validation.
 - A second CI job starts a temporary PostgreSQL database, loads a small test dataset and runs `dbt build` (models and data tests).
 - GitHub Actions runs the tests on every push and pull request to `main` (`.github/workflows/tests.yml`); the badge at the top shows the latest result.
 
-**Automated daily collection (GitHub Actions)** (`.github/workflows/collecte.yml`)
+**Automated daily collection and BigQuery load (GitHub Actions)** (`.github/workflows/collecte.yml`)
 - Runs every day at 07:23 UTC (08:23 in Paris in winter, 09:23 in summer), and on demand (`workflow_dispatch`), so the history no longer depends on a computer being switched on.
 - Each collection is committed as a Parquet file to the orphan branch `donnees`, in `donnees/YYYY/MM/`. The code branch stays light, and the data branch is a first step towards a cloud version of the pipeline (BigQuery).
 - The workflow fails visibly if the API returns nothing or no Parquet file is produced. Before writing, it checks the `donnees` branch with `git ls-remote`: if that command fails, the workflow fails; it only creates the branch when `ls-remote` succeeds and confirms that the branch does not exist.
+- A second job, `chargement_bigquery`, runs after a successful collection and reloads the whole history into the BigQuery table `prix-carburants-517423.carburants.prix_brut` (EU region, free sandbox, no billing) with `src/charger_bigquery.py`:
+  1. all Parquet files of the `donnees` branch are merged into one local file, so the history is sent in a single load job (several files in one job would require Cloud Storage, which requires billing);
+  2. the file is loaded into a temporary table `prix_brut_nouveau`, and its row count is checked against the files. If the counts differ, the job stops and `prix_brut` is not touched;
+  3. `prix_brut` is then deleted and recreated as a copy of the checked temporary table, its row count and new expiration date are checked, and the temporary table is deleted.
+- Why recreate the table every day: in the sandbox, a table expires 60 days after it is created. A test showed that `WRITE_TRUNCATE` keeps the original expiration date, while recreating the table pushes it back by 60 days. The table is not partitioned by date, because sandbox partitions also expire after 60 days.
+- Only load and copy jobs are used: no DML (not available in the sandbox) and no billing.
+- The job only has read access to the repository. The credentials file created by `google-github-actions/auth` (`gha-creds-*.json`) is ignored by git, and a last step fails the job if any file in the working directory could be committed.
 
 ## Key findings
 
@@ -185,6 +192,13 @@ git worktree remove ..\fuel-donnees
 
 3. Only then, run the workflow once by hand: **Actions → Collecte quotidienne → Run workflow**. The schedule takes over on the following days.
 
+For the BigQuery load:
+
+1. In Google Cloud, give the service account the roles *BigQuery User* and *BigQuery Data Editor* on the project, and create a JSON key. Keep the key outside the repository (for example in `~/.gcp/`): key files are blocked by `.gitignore`.
+2. In GitHub, add the content of the key as the repository secret `GCP_CLE_COMPTE_SERVICE` (**Settings → Secrets and variables → Actions**).
+3. Test locally: `pip install -r requirements-cloud.txt`, then `python src/charger_bigquery.py data/parquet` (it uses the only `.json` file in `~/.gcp/`).
+4. Run the workflow by hand with **Étapes à lancer: `chargement_seul`** to load BigQuery without a new collection. Afterwards the load runs every day after the collection.
+
 ## Repository structure
 
 | Path | Content |
@@ -193,12 +207,15 @@ git worktree remove ..\fuel-donnees
 | `src/chargement.py` | Load into PostgreSQL |
 | `src/pipeline.py` | Runs collection then load |
 | `src/convertir_historique.py` | One-off conversion of the CSV history to Parquet |
+| `src/charger_bigquery.py` | Daily BigQuery load through a checked temporary table |
+| `src/essai_bigquery.py` | One-off BigQuery sandbox feasibility test |
+| `requirements-cloud.txt` | Extra dependency for BigQuery |
 | `src/api.py` | REST API (FastAPI) on current prices |
 | `Dockerfile`, `docker-compose.yml` | Container image and services (database, API, pipeline) |
 | `dbt_carburants/` | dbt project: staging and mart models, data tests |
 | `tests/` | Automated tests (pytest) |
 | `.github/workflows/tests.yml` | Continuous integration (GitHub Actions) |
-| `.github/workflows/collecte.yml` | Daily collection to the `donnees` branch (GitHub Actions) |
+| `.github/workflows/collecte.yml` | Daily collection to the `donnees` branch, then BigQuery load (GitHub Actions) |
 | `sql/` | Schema, current-price view, analysis queries |
 | `notebooks/` | API exploration |
 | `powerbi/carburants.pbip`, `powerbi/carburants.Report/`, `powerbi/carburants.SemanticModel/` | Power BI dashboard as a Power BI Project (report and model as text files) |
@@ -208,7 +225,7 @@ git worktree remove ..\fuel-donnees
 ## Limitations and next steps
 
 - The history starts on 12 October 2026: two months are enough to see a trend, not seasonal effects. The daily collection keeps building it.
-- The daily collection now runs in GitHub Actions, but the PostgreSQL load, dbt and Power BI still run locally from the CSV files. GitHub may delay scheduled runs, and disables them after 60 days without activity on a public repository.
+- The daily collection and the BigQuery load now run in GitHub Actions, but the PostgreSQL load, dbt and Power BI still run locally from the CSV files. The BigQuery table is reloaded in full every day: fine for a few million rows, to be revisited if the history grows a lot. GitHub may delay scheduled runs, and disables them after 60 days without activity on a public repository.
 - In PostgreSQL, price update times are still read as UTC, so they are 1 to 2 hours off; the Parquet files are correct.
 - Stations with no price at all are not stored, so their number is not tracked over time.
 - Next steps: a cloud version of the pipeline (BigQuery, dbt, Looker Studio), orchestration with Airflow, a quality log table filled at each collection (stations received, stations with no price, rejected prices, dbt test results), a comparison by brand, and deploying the API online.
