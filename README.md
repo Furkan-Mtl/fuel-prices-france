@@ -227,7 +227,7 @@ For the BigQuery load:
 ## Limitations and next steps
 
 - The history starts on 12 October 2026: two months are enough to see a trend, not seasonal effects. The daily collection keeps building it.
-- The daily collection and the BigQuery load now run in GitHub Actions, but the PostgreSQL load, dbt and Power BI still run locally from the CSV files. The BigQuery table is reloaded in full every day: fine for a few million rows, to be revisited if the history grows a lot. GitHub may delay scheduled runs, and disables them after 60 days without activity on a public repository.
+- The daily collection, the BigQuery load and dbt on BigQuery now run in GitHub Actions, but the PostgreSQL load, dbt on PostgreSQL and Power BI still run locally from the CSV files. The BigQuery table is reloaded in full every day: fine for a few million rows, to be revisited if the history grows a lot. GitHub may delay scheduled runs, and disables them after 60 days without activity on a public repository.
 - In PostgreSQL, price update times are still read as UTC, so they are 1 to 2 hours off; the Parquet files are correct.
 - Stations with no price at all are not stored, so their number is not tracked over time.
 - Next steps: a cloud version of the pipeline (BigQuery, dbt, Looker Studio), orchestration with Airflow, a quality log table filled at each collection (stations received, stations with no price, rejected prices, dbt test results), a comparison by brand, and deploying the API online.
