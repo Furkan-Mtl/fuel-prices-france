@@ -12,3 +12,18 @@ carburants:
       password: "{{ env_var('PGPASSWORD', '') }}"
       schema: analytics
       threads: 4
+
+    # BigQuery (bac à sable, sans facturation) : dbt build --target bigquery
+    # La clé n'est jamais écrite ici : seul son chemin est lu dans
+    # GOOGLE_APPLICATION_CREDENTIALS.
+    bigquery:
+      type: bigquery
+      method: service-account
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+      project: prix-carburants-517423
+      dataset: carburants
+      location: EU
+      threads: 4
+      job_execution_timeout_seconds: 300
+      # Garde-fou : toute requête qui lirait plus de 10 Go est refusée
+      maximum_bytes_billed: 10000000000

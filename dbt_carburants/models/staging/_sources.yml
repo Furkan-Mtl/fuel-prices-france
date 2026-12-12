@@ -1,14 +1,32 @@
 version: 2
 
+# Une seule des deux sources est active, selon l'entrepôt de la cible
 sources:
   - name: brut
-    description: Tables chargées chaque jour par src/pipeline.py
+    description: Tables PostgreSQL chargées chaque jour par src/pipeline.py
     schema: public
+    config:
+      enabled: "{{ target.type != 'bigquery' }}"
     tables:
       - name: stations
         description: Une ligne par station-service
       - name: prix
         description: Une ligne par station, carburant et collecte (historique)
+        loaded_at_field: date_collecte
+        freshness:
+          warn_after: {count: 26, period: hour}
+          error_after: {count: 50, period: hour}
+
+  - name: brut_bq
+    description: Table BigQuery rechargée chaque jour par src/charger_bigquery.py
+    schema: carburants
+    config:
+      enabled: "{{ target.type == 'bigquery' }}"
+    tables:
+      - name: prix_brut
+        description: >
+          Une ligne par station, carburant et collecte, avec les colonnes de
+          la station (horodatages en vrais instants UTC)
         loaded_at_field: date_collecte
         freshness:
           warn_after: {count: 26, period: hour}

@@ -55,3 +55,4 @@ Business rules are duplicated across layers; change them together:
 - **7-day staleness**: `sql/02_vue_prix_actuels.sql` and dbt var `jours_peremption`. The singular test `tests/assert_meme_resultat_que_vue_api.sql` checks that `fct_prix_actuels` matches the API view, so diverging logic will fail `dbt build`.
 - **0.50–4 € price range**: `collecte.controler_qualite` and dbt vars `prix_min`/`prix_max`.
 - **Fuel list** (`gazole, sp95, sp98, e10, e85, gplc`): `collecte.CARBURANTS`, the `Carburant` enum in `api.py`, and the `accepted_values` test on `stg_prix.carburant` in `dbt_carburants/models/staging/_staging.yml`.
+- **Collection day in Paris time**: PostgreSQL `date_collecte` is a naive Paris timestamp, BigQuery `prix_brut` timestamps are true UTC instants. In dbt, `jour_collecte` and the 7-day cutoff must go through the `jour_paris` / `moins_jours` macros (dispatched per warehouse, `dbt build --target bigquery`), never a plain `::date` or `date()` in UTC.
