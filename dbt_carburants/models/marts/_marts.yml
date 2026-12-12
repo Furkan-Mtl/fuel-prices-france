@@ -12,6 +12,8 @@ models:
         data_tests: [not_null]
       - name: prix
         data_tests: [not_null]
+      - name: date_collecte_paris
+        description: Heure de la collecte en heure de Paris, sans fuseau (affichage)
 
   - name: mart_ecart_region
     description: Prix médian par région et carburant, et écart à la médiane nationale en centimes

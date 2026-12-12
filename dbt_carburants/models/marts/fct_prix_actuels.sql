@@ -11,6 +11,7 @@ select
     p.prix,
     p.date_maj_prix,
     p.date_collecte,
+    {{ heure_paris('p.date_collecte') }} as date_collecte_paris,
     s.ville,
     s.departement,
     s.region
