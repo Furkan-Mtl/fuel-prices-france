@@ -99,7 +99,7 @@ chargement.py : idempotent batch load (ON CONFLICT) ──► PostgreSQL
 - A second CI job starts a temporary PostgreSQL database, loads a small test dataset and runs `dbt build` (models and data tests).
 - GitHub Actions runs the tests on every push and pull request to `main` (`.github/workflows/tests.yml`); the badge at the top shows the latest result.
 
-**Automated daily collection and BigQuery load (GitHub Actions)** (`.github/workflows/collecte.yml`)
+**Automated daily collection, BigQuery load and dbt (GitHub Actions)** (`.github/workflows/collecte.yml`)
 - Runs every day at 07:23 UTC (08:23 in Paris in winter, 09:23 in summer), and on demand (`workflow_dispatch`), so the history no longer depends on a computer being switched on.
 - Each collection is committed as a Parquet file to the orphan branch `donnees`, in `donnees/YYYY/MM/`. The code branch stays light, and the data branch is a first step towards a cloud version of the pipeline (BigQuery).
 - The workflow fails visibly if the API returns nothing or no Parquet file is produced. Before writing, it checks the `donnees` branch with `git ls-remote`: if that command fails, the workflow fails; it only creates the branch when `ls-remote` succeeds and confirms that the branch does not exist.
@@ -109,6 +109,8 @@ chargement.py : idempotent batch load (ON CONFLICT) ──► PostgreSQL
   3. `prix_brut` is then deleted and recreated as a copy of the checked temporary table, its row count and new expiration date are checked, and the temporary table is deleted.
 - Why recreate the table every day: in the sandbox, a table expires 60 days after it is created. A test showed that `WRITE_TRUNCATE` keeps the original expiration date, while recreating the table pushes it back by 60 days. The table is not partitioned by date, because sandbox partitions also expire after 60 days.
 - Only load and copy jobs are used: no DML (not available in the sandbox) and no billing.
+- The same job then runs `dbt build --target bigquery`: the staging views (dataset `staging`) and the mart tables (dataset `marts`) are rebuilt from `prix_brut`, and 17 of the 18 data tests run on them (the comparison with the API view only exists in PostgreSQL). A failing model or test fails the job. Rebuilding every day also pushes back the 60-day sandbox expiration of these views and tables, because dbt's `create or replace` resets it.
+- `dbt source freshness --target bigquery` then checks that `prix_brut` is recent (warning after 26 hours, error after 50 hours). A stale table shows up as a failed step in the log but does not fail the job.
 - The job only has read access to the repository. The credentials file created by `google-github-actions/auth` (`gha-creds-*.json`) is ignored by git, and a last step fails the job if any file in the working directory could be committed.
 
 ## Key findings

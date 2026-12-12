@@ -137,6 +137,18 @@ jobs:
       - name: Charger les données dans BigQuery
         run: python src/charger_bigquery.py branche-donnees/donnees
 
+      # Modèles et tests dbt sur BigQuery : un modèle ou un test en échec
+      # fait échouer le job. La clé est lue dans GOOGLE_APPLICATION_CREDENTIALS
+      # (profiles.yml). target/ et logs/ sont ignorés par git.
+      - name: Construire et tester les modèles dbt (BigQuery)
+        run: dbt build --target bigquery --project-dir dbt_carburants --profiles-dir dbt_carburants
+
+      # Fraîcheur de prix_brut : un retard apparaît dans le journal (étape en
+      # erreur au-delà de 50 h) sans faire échouer le job
+      - name: Vérifier la fraîcheur des données (dbt)
+        continue-on-error: true
+        run: dbt source freshness --target bigquery --project-dir dbt_carburants --profiles-dir dbt_carburants
+
       - name: Vérifier que le fichier d'identifiants ne peut pas être commité
         if: always()
         run: |
