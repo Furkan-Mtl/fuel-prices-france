@@ -21,3 +21,8 @@ powerbi/**/.pbi/localSettings.json
 *service-account*.json
 *credentials*.json
 .gcp/
+
+# GitHub Actions : fichier d'identifiants de google-github-actions/auth
+# et dossier de travail de la branche « donnees »
+gha-creds-*.json
+branche-donnees/
