@@ -1,26 +1,38 @@
 name: Collecte quotidienne
 
 # Collecte des prix chaque jour, archivée en Parquet sur la branche orpheline
-# « donnees » (donnees/AAAA/MM/). La minute 23 évite l'heure pile, où GitHub
-# retarde ou saute le plus souvent les tâches planifiées.
+# « donnees » (donnees/AAAA/MM/), puis rechargement complet de la table
+# BigQuery prix_brut (bac à sable). La minute 23 évite l'heure pile, où
+# GitHub retarde ou saute le plus souvent les tâches planifiées.
 on:
   schedule:
     - cron: "23 7 * * *"   # 7 h 23 UTC = 8 h 23 à Paris en hiver, 9 h 23 en été
   workflow_dispatch:
+    inputs:
+      etape:
+        description: "Étapes à lancer"
+        type: choice
+        options:
+          - collecte_et_chargement
+          - chargement_seul
+        default: collecte_et_chargement
 
-# Écriture nécessaire pour pousser sur la branche « donnees »
-permissions:
-  contents: write
+# Aucune permission par défaut : chaque job déclare les siennes
+permissions: {}
 
-# Deux collectes (planifiée + manuelle) ne poussent jamais en même temps
+# Deux exécutions (planifiée + manuelle) ne tournent jamais en même temps
 concurrency:
   group: collecte
   cancel-in-progress: false
 
 jobs:
   collecte:
+    if: github.event_name == 'schedule' || inputs.etape == 'collecte_et_chargement'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Écriture nécessaire pour pousser sur la branche « donnees »
+    permissions:
+      contents: write
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
@@ -81,3 +93,62 @@ jobs:
           git commit -m "collecte du ${nom/_/ }"
           # Nouvelle tentative si la branche a avancé entre-temps
           git push origin donnees || { git pull --rebase origin donnees && git push origin donnees; }
+
+  chargement_bigquery:
+    needs: collecte
+    # Après une collecte réussie, ou seul à la demande (collecte ignorée)
+    if: >-
+      ${{ !cancelled() && (needs.collecte.result == 'success' ||
+      (needs.collecte.result == 'skipped' && inputs.etape == 'chargement_seul')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Lecture seule : ce job ne peut rien pousser
+    permissions:
+      contents: read
+    steps:
+      # Les deux checkouts doivent précéder l'authentification : un checkout
+      # placé après effacerait le fichier d'identifiants du dossier de travail
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Récupérer la dernière version de la branche donnees
+        uses: actions/checkout@v4
+        with:
+          ref: donnees
+          path: branche-donnees
+          fetch-depth: 1
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances du chargement
+        run: pip install pyarrow -r requirements-cloud.txt
+
+      # Crée gha-creds-*.json dans le dossier de travail (ignoré par git,
+      # supprimé en fin de job) et définit GOOGLE_APPLICATION_CREDENTIALS
+      - name: S'authentifier auprès de Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.GCP_CLE_COMPTE_SERVICE }}
+
+      - name: Charger les données dans BigQuery
+        run: python src/charger_bigquery.py branche-donnees/donnees
+
+      - name: Vérifier que le fichier d'identifiants ne peut pas être commité
+        if: always()
+        run: |
+          if [ -n "${GOOGLE_APPLICATION_CREDENTIALS:-}" ] && [ -e "$GOOGLE_APPLICATION_CREDENTIALS" ]; then
+            if ! git check-ignore -q "$GOOGLE_APPLICATION_CREDENTIALS"; then
+              echo "::error::Le fichier d'identifiants n'est pas ignoré par git."
+              exit 1
+            fi
+          fi
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Fichiers non suivis ou modifiés dans le dossier de travail :"
+            git status --porcelain
+            exit 1
+          fi
+          echo "OK : aucun fichier ne peut être commité par erreur."
