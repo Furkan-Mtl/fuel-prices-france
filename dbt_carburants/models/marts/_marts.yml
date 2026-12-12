@@ -29,3 +29,19 @@ models:
       - name: part_prix_perimes
         description: Entre 0 et 1
         data_tests: [not_null]
+
+  - name: mart_prix_jour
+    description: >
+      Prix médian national par jour de collecte (heure de Paris) et par
+      carburant : dernière collecte du jour, prix périmés exclus.
+    columns:
+      - name: jour_collecte
+        data_tests: [not_null]
+      - name: carburant
+        data_tests: [not_null]
+      - name: prix_median
+        description: Médiane exacte, arrondie au millième d'euro
+        data_tests: [not_null]
+      - name: nb_prix
+        description: Nombre de prix retenus (non périmés)
+        data_tests: [not_null]
