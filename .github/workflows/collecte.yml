@@ -35,10 +35,10 @@ jobs:
       contents: write
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Installer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -109,17 +109,17 @@ jobs:
       # Les deux checkouts doivent précéder l'authentification : un checkout
       # placé après effacerait le fichier d'identifiants du dossier de travail
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Récupérer la dernière version de la branche donnees
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: donnees
           path: branche-donnees
           fetch-depth: 1
 
       - name: Installer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
